@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curl Request Chatbot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="chat-header">
+            <h1>HTTP Request Chatbot</h1>
+            <p class="subtitle">Make HTTP requests through chat</p>
+        </div>
+
+        <div class="chat-box" id="chatBox">
+            <div class="message bot-message">
+                <div class="message-content">
+                    <p>Hello! I'm your HTTP Request Assistant. You can ask me to make HTTP requests.</p>
+                    <p style="font-size: 0.85em; margin-top: 10px; opacity: 0.8;">
+                        <strong>Examples:</strong><br>
+                        • <code>GET https://api.github.com/users/github</code><br>
+                        • <code>POST https://httpbin.org/post with {"name": "John"}</code><br>
+                        • <code>PUT https://httpbin.org/put header Authorization: Bearer token</code>
+                    </p>
+                </div>
+                <div class="message-time">Just now</div>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <form id="requestForm">
+                <div class="input-group">
+                    <input
+                        type="text"
+                        id="commandInput"
+                        placeholder="Enter your HTTP request (e.g., GET https://api.github.com/users/github)"
+                        autofocus
+                    />
+                    <button type="submit" class="send-btn" id="sendBtn">
+                        <span>Send</span>
+                    </button>
+                </div>
+            </form>
+            <div class="info-text">
+                Supported formats: <code>METHOD URL</code> | <code>header KEY: VALUE</code> | <code>with {...}</code>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Status: <span id="status" class="status-disconnected">Disconnected</span></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
